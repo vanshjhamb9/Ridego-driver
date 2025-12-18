@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "941949717358",
+    "project_id": "rider-app-96964",
+    "storage_bucket": "rider-app-96964.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:941949717358:android:df372d0bf5a1333cbd4f7f",
+        "android_client_info": {
+          "package_name": "com.riderapp.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeqM8_bgPnrgxlh_VmdsDtYCjfheckzk0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:941949717358:android:f3c1fd567fbbcd44bd4f7f",
+        "android_client_info": {
+          "package_name": "com.riderapp.passenger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDeqM8_bgPnrgxlh_VmdsDtYCjfheckzk0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
