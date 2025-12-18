@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:ridego_driver/config/config.dart';
 import 'package:ridego_driver/screen/ride_request_screen.dart';
-// import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:http/http.dart' as http;
 import 'package:ridego_driver/services/api_service.dart';
@@ -25,15 +24,6 @@ class NotificationService {
   }
 
   void _configureCallKit() {
-    // FlutterCallkitIncoming.onEvent.listen((event) {
-    //   if (event!.event == Event.actionCallAccept) {
-    //     final data = event.body['extra'];
-    //     _acceptRideFromNotification(data['ride_id']);
-    //   } else if (event.event == Event.actionCallDecline) {
-    //     final data = event.body['extra'];
-    //     _declineRideFromNotification(data['ride_id']);
-    //   }
-    // });
   }
 
   Future<void> _acceptRideFromNotification(int rideId) async {
@@ -88,7 +78,7 @@ class NotificationService {
           }
         }
       }
-// }    });
+    });
   }
 
   void _configureOneSignal() {
@@ -109,51 +99,20 @@ class NotificationService {
               rideId: data['ride_id'],
             ));
       }
-// }    });
+    });
 
     OneSignal.Notifications.addForegroundWillDisplayListener((event) {
       event.preventDefault();
       _showFullScreenNotification(event.notification);
-// }    });
+    });
   }
 
   void _showFullScreenNotification(OSNotification notification) async {
     final Map<String, dynamic> data = notification.additionalData!;
 
-    // if (GetPlatform.isIOS) {
-    //   final params = CallKitParams(
-    //     id: data['ride_id'].toString(),
-    //     nameCaller: 'Ride Request',
-    //     appName: 'RideGo Captain',
-    //     handle: 'New Ride',
-    //     type: 0,
-    //     textAccept: 'Accept',
-    //     textDecline: 'Decline',
-    //     duration: 30000,
-    //     extra: data,
-    //     headers: <String, dynamic>{'apiKey': 'Abc@123!', 'platform': 'flutter'},
-    //     ios: const IOSParams(
-    //       iconName: 'CallKitLogo',
-    //       handleType: 'generic',
-    //       supportsVideo: true,
-    //       maximumCallGroups: 2,
-    //       maximumCallsPerCallGroup: 1,
-    //       audioSessionMode: 'default',
-    //       audioSessionActive: true,
-    //       audioSessionPreferredSampleRate: 44100.0,
-    //       audioSessionPreferredIOBufferDuration: 0.005,
-    //       supportsDTMF: true,
-    //       supportsHolding: true,
-    //       supportsGrouping: false,
-    //       supportsUngrouping: false,
-    //       ringtonePath: 'ring.mp3',
-    //     ),
-    //   );
-    //   await FlutterCallkitIncoming.showCallkitIncoming(params);
-    // } else {
-      const AndroidNotificationDetails androidPlatformChannelSpecifics =
-          AndroidNotificationDetails(
-        'ride_channel',
+    const AndroidNotificationDetails androidPlatformChannelSpecifics =
+        AndroidNotificationDetails(
+      'ride_channel',
       'Ride Requests',
       channelDescription: 'Channel for ride requests',
       importance: Importance.max,
