@@ -1,11 +1,10 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
 import 'package:onesignal_flutter/onesignal_flutter.dart';
 import 'package:ridego_driver/config/config.dart';
 import 'package:ridego_driver/screen/ride_request_screen.dart';
-import 'package:get_storage/get_storage.dart';
-import 'package:http/http.dart' as http;
 import 'package:ridego_driver/services/api_service.dart';
 import 'package:audioplayers/audioplayers.dart';
 
@@ -19,12 +18,18 @@ class NotificationService {
 
   Future<void> init() async {
     _configureLocalNotifications();
-    _configureOneSignal();
+
+    // Only configure OneSignal on mobile platforms
+    if (!kIsWeb) {
+      _configureOneSignal();
+    } else {
+      print('OneSignal: Skipped on web platform');
+    }
+
     _configureCallKit();
   }
 
-  void _configureCallKit() {
-  }
+  void _configureCallKit() {}
 
   Future<void> _acceptRideFromNotification(int rideId) async {
     try {
@@ -50,6 +55,12 @@ class NotificationService {
   }
 
   void _configureLocalNotifications() {
+    // Skip local notifications on web
+    if (kIsWeb) {
+      print('Local Notifications: Skipped on web platform');
+      return;
+    }
+
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
     const DarwinInitializationSettings initializationSettingsIOS =

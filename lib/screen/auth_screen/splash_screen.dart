@@ -2,6 +2,7 @@
 
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
@@ -37,34 +38,50 @@ class _SplashScreenState extends State<SplashScreen> {
 
   getCurrentLatAndLong() async {
     print('PRATIK_1');
+
+    // Skip location permission on web
+    if (kIsWeb) {
+      print('PRATIK_WEB: Running on web - using default location');
+      setState(() {
+        lat = 28.7041; // Default coordinates (Delhi)
+        long = 77.1025;
+        print('PRATIK_WEB: Location set');
+        initialization();
+      });
+      return;
+    }
+
+    // Mobile-only location code
     LocationPermission permission;
     permission = await Geolocator.checkPermission();
-    permission = await Geolocator.requestPermission();
     print('PRATIK_2');
+
     if (permission == LocationPermission.denied) {
-      print('PRATIK_3');
-      if (Platform.isAndroid) {
-        print('PRATIK_4');
-        SystemNavigator.pop();
-        print('PRATIK_5');
-      } else if (Platform.isIOS) {
-        print('PRATIK_6');
-        exit(0);
+      permission = await Geolocator.requestPermission();
+
+      if (permission == LocationPermission.denied) {
+        print('PRATIK_3');
+        if (Platform.isAndroid) {
+          print('PRATIK_4');
+          SystemNavigator.pop();
+          print('PRATIK_5');
+        } else if (Platform.isIOS) {
+          print('PRATIK_6');
+          exit(0);
+        }
+        return;
       }
     }
+
     print('PRATIK_7');
 
     var currentLocation = await locateUser();
 
     setState(() {
-      // print("  7 7 7 7 7 7 7 7 7 7 7 ${currentLocation.latitude}");
-      // print("  7 7 7 7 7 7 7 7 7 7 7 ${currentLocation.longitude}");
       print('PRATIK_8');
-
       lat = currentLocation.latitude;
       long = currentLocation.longitude;
       print('PRATIK_9');
-
       initialization();
       print('PRATIK_10');
     });

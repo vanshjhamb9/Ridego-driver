@@ -68,7 +68,7 @@ class _ChatScreenState extends State<ChatScreen> {
     socket.onDisconnect((data) => print('Socket.IO server disconnected'));
 
     socket.on("New_Chat${getData.read("UserLogin")['id']}", (status){
-      print("==================== ${status}");
+      print("==================== $status");
       chatListController.chatListApi(context: context, customer: widget.customer.toString());
     });
 
@@ -169,18 +169,12 @@ class _ChatScreenState extends State<ChatScreen> {
                                             mainAxisSize: MainAxisSize.min,
                                             crossAxisAlignment: chatListController.chatListModel!.chatList[index1].chat[index].status == 1 ? CrossAxisAlignment.end : CrossAxisAlignment.start,
                                             children: [
-                                              messageController.text != null
-                                                  ? Text(chatListController.chatListModel!.chatList[index1].chat[index].message,
+                                              Text(chatListController.chatListModel!.chatList[index1].chat[index].message,
                                                 style: TextStyle(
                                                   color: chatListController.chatListModel!.chatList[index1].chat[index].status == 1 ? whiteColor : notifier.textColor,
                                                   fontSize: 16,
                                                   fontFamily: FontFamily.gilroyBold,
-                                                ),)
-                                                  :  Text(chatListController.chatListModel!.chatList[index1].chat[index].message,style:  TextStyle(
-                                                color: whiteColor,
-                                                fontSize: 16,
-                                                fontFamily: FontFamily.gilroyBold,
-                                              ),),
+                                                ),),
                                               const SizedBox(height: 6),
                                               Text(
                                                 chatListController.chatListModel!.chatList[index1].chat[index].date,

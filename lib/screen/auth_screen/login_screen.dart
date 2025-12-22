@@ -67,15 +67,19 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _buildPageIndicator() {
-    Row row = Row(mainAxisAlignment: MainAxisAlignment.center, children: []);
+    List<Widget> indicators = []; // Create a mutable list first
+
     for (int i = 0; i < _slides.length; i++) {
-      row.children.add(_buildPageIndicatorItem(i));
-      if (i != _slides.length - 1)
-        row.children.add(const SizedBox(
-          width: 10,
-        ));
+      indicators.add(_buildPageIndicatorItem(i));
+      if (i != _slides.length - 1) {
+        indicators.add(const SizedBox(width: 10));
+      }
     }
-    return row;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: indicators, // Use the mutable list
+    );
   }
 
   Widget _buildPageIndicatorItem(int index) {

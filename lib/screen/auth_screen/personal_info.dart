@@ -667,9 +667,7 @@ class _PersonalInfoState extends State<PersonalInfo> {
                       fontFamily: FontFamily.sofiaRegular,
                       fontSize: 16,
                       fontWeight: FontWeight.w500),
-                  hintText: textFieldTagValues.textEditingController == null
-                      ? ''
-                      : "".tr,
+                  hintText: "".tr,
                   errorText: textFieldTagValues.error,
                   // prefixIconConstraints: BoxConstraints(maxWidth:textFieldTagValues._distanceToField * 0.8),
                   prefixIcon: textFieldTagValues.tags.isNotEmpty

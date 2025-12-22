@@ -259,7 +259,7 @@ class _BottomBarScreenState extends State<BottomBarScreen>
       () async {
         final isGranted = await DashBubble.instance.requestOverlayPermission();
 
-        print("++++++++++++<><isGranted><><><><><><>><> ${isGranted}");
+        print("++++++++++++<><isGranted><><><><><><>><> $isGranted");
         if (isGranted == true) {
           // snackBar(context: context, text: "Background Permission Granted");
           _startBubble(

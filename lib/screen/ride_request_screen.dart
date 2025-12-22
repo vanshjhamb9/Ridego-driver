@@ -11,17 +11,16 @@ class RideRequestScreen extends StatefulWidget {
   final String destination;
   final int rideId;
   final int duration;
-  final http.Client client;
+  final http.Client? client; // Make this nullable
 
   const RideRequestScreen({
-    Key? key,
+    super.key,
     required this.pickupLocation,
     required this.destination,
     required this.rideId,
     this.duration = 30,
-    http.Client? client,
-  })  : client = client ?? http.Client(),
-        super(key: key);
+    this.client, // Remove the default value from here
+  });
 
   @override
   _RideRequestScreenState createState() => _RideRequestScreenState();
@@ -29,11 +28,13 @@ class RideRequestScreen extends StatefulWidget {
 
 class _RideRequestScreenState extends State<RideRequestScreen> {
   late int _countdown;
-  late final Timer _countdownTimer;
+  late Timer _countdownTimer;
+  late http.Client _client; // Add this
 
   @override
   void initState() {
     super.initState();
+    _client = widget.client ?? http.Client(); // Initialize here
     _countdown = widget.duration;
     _startCountdown();
   }
@@ -55,6 +56,10 @@ class _RideRequestScreenState extends State<RideRequestScreen> {
   @override
   void dispose() {
     _countdownTimer.cancel();
+    // Only close the client if we created it
+    if (widget.client == null) {
+      _client.close();
+    }
     super.dispose();
   }
 
@@ -85,7 +90,8 @@ class _RideRequestScreenState extends State<RideRequestScreen> {
                     value: _countdown / widget.duration,
                     strokeWidth: 8,
                     backgroundColor: Colors.grey.shade300,
-                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(Colors.blue),
                   ),
                 ),
                 Text(
@@ -105,8 +111,8 @@ class _RideRequestScreenState extends State<RideRequestScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0),
                     ),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 50, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 50, vertical: 15),
                   ),
                   onPressed: _acceptRide,
                   child: const Text('Accept', style: TextStyle(fontSize: 18)),
@@ -117,8 +123,8 @@ class _RideRequestScreenState extends State<RideRequestScreen> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(18.0),
                     ),
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 50, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 50, vertical: 15),
                   ),
                   onPressed: _declineRide,
                   child: const Text('Decline', style: TextStyle(fontSize: 18)),
